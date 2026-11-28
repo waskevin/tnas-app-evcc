@@ -1,0 +1,6 @@
+services:
+  evcc:
+    image: evcc/evcc:pr-36290
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
