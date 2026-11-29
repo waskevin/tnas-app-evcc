@@ -2,5 +2,12 @@ services:
   evcc:
     image: evcc/evcc:pr-36290
     restart: unless-stopped
+    ports:
+      - "10186:7070"
     environment:
       TZ: Asia/Shanghai
+    volumes:
+      - evcc_state:/root/.evcc
+
+volumes:
+  evcc_state:
