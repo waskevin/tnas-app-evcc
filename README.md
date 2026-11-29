@@ -22,10 +22,10 @@ evcc 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name evcc --restart unless-stopped -e TZ=Asia/Shanghai evcc/evcc:pr-36290
+docker run -d --name evcc --restart unless-stopped -p 10186:7070 -e TZ=Asia/Shanghai -v evcc_state:/root/.evcc evcc/evcc:pr-36290
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+官方 Docker 文档要求将容器 7070 端口用于 Web UI/API；本包映射为 TOS 端口 10186。官方文档推荐将命名卷挂载到 `/root/.evcc`，以保持 SQLite 数据和 Web 配置在升级后不丢失。也可以将配置文件挂载到 `/etc/evcc.yaml`，但首次配置优先通过 Web UI 完成。
 
 ## 配置与数据
 
