@@ -8,6 +8,5 @@
     "linux/amd64",
     "linux/arm64"
   ],
-  "description": "evcc container application prepared for TerraMaster TOS",
-  "submission_status": "not_submitted"
+  "description": "evcc container application prepared for TerraMaster TOS"
 }
